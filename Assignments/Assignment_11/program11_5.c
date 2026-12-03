@@ -1,0 +1,42 @@
+#include <stdio.h>
+
+//////////////////////////////////////////////////////////
+//
+//  Function name : RangeDisplayRev
+//  Input         : Integer
+//  Output        : void
+//  Description   : Accept range from user and display all numbers between the range in reverse order
+//  Date          : 6/11/2026
+//  Author        : Sakshi Tatyaso Bhosale
+//
+//////////////////////////////////////////////////////////
+
+void RangeDisplayRev(int iStart, int iEnd)
+{
+    int iCnt = 0;
+
+    if(iStart > iEnd)
+    {
+        printf("Invalid range");
+    }
+
+    for(iCnt = iEnd; iCnt >= iStart ; iCnt--)
+    {
+        printf("%d\t",iCnt);
+    }
+}
+
+int main()
+{
+    int iValue1 = 0, iValue2 = 0;
+
+    printf("Enter starting point:");
+    scanf("%d", &iValue1);
+
+    printf("Enter ending point:");
+    scanf("%d", &iValue2);
+
+    RangeDisplayRev(iValue1, iValue2);
+
+    return 0;
+}
