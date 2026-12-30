@@ -1,0 +1,66 @@
+
+#include<stdio.h>
+#include<stdlib.h>
+
+////////////////////////////////////////////////////////////
+//
+//  Function name : Frequency
+//  Input         : Integer Array, Integer, Integer
+//  Output        : Integer
+//  Description   : Return frequency of given number from array
+//  Date          : 09/12/2026
+//  Author        : Sakshi Tatyaso Bhosale
+//
+////////////////////////////////////////////////////////////
+
+int Frequency(int Arr[], int iLength, int iNo)
+{
+    int iCnt = 0;
+    int iCount = 0;
+
+    for(iCnt = 0; iCnt < iLength; iCnt++)
+    {
+        if(Arr[iCnt] == iNo)
+        {
+            iCount++;
+        }
+    }
+
+    return iCount;
+}
+
+int main()
+{
+    int iSize = 0, iRet = 0, iCnt = 0, iValue = 0;
+    int *p = NULL;
+
+    printf("Enter number of elements: ");
+    scanf("%d",&iSize);
+
+    printf("Enter the number: ");
+    scanf("%d",&iValue);
+
+    p = (int *)malloc(iSize * sizeof(int));
+
+    if(p == NULL)
+    {
+        printf("Unable to allocate memory");
+        return -1;
+    }
+
+    printf("Enter %d elements:\n",iSize);
+
+    for(iCnt = 0; iCnt < iSize; iCnt++)
+    {
+        printf("Enter element : ");
+        scanf("%d",&p[iCnt]);
+    }
+
+    iRet = Frequency(p, iSize, iValue);
+
+    printf("%d\n",iRet);
+
+    free(p);
+
+    return 0;
+}
